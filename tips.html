@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare — Skincare Tips</title>
+    <style>
+        :root {
+            --wine: #6f2149;
+            --rose: #b84d78;
+            --pink: #d9789a;
+            --text: #432d3b;
+            --muted: #806b77;
+            --cream: #fffafd;
+            --white: rgba(255,255,255,.78);
+            --border: rgba(255,255,255,.88);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 8% 18%, rgba(255,190,220,.52), transparent 28%),
+                radial-gradient(circle at 92% 25%, rgba(219,190,248,.48), transparent 30%),
+                radial-gradient(circle at 50% 70%, rgba(255,220,237,.55), transparent 34%),
+                linear-gradient(135deg, #fffafd 0%, #fff2f8 48%, #f7efff 100%);
+        }
+
+        .gc-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .gc-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.96), rgba(255,210,228,.30), rgba(255,255,255,.08));
+            border: 1px solid rgba(255,255,255,.85);
+            box-shadow: inset 0 0 20px rgba(255,255,255,.8), 0 15px 40px rgba(112,47,82,.08);
+            animation: bubbleFloat 9s ease-in-out infinite;
+        }
+
+        .gc-b1 { width: 100px; height: 100px; left: 4%; top: 21%; }
+        .gc-b2 { width: 48px; height: 48px; left: 16%; top: 63%; animation-delay: 2s; }
+        .gc-b3 { width: 130px; height: 130px; right: 3%; top: 28%; animation-delay: 1s; }
+        .gc-b4 { width: 65px; height: 65px; right: 16%; top: 69%; animation-delay: 3s; }
+        .gc-b5 { width: 38px; height: 38px; left: 48%; top: 13%; animation-delay: 4s; }
+        .gc-b6 { width: 76px; height: 76px; left: 7%; bottom: 8%; animation-delay: 2s; }
+        .gc-b7 { width: 52px; height: 52px; right: 8%; bottom: 9%; animation-delay: 5s; }
+
+        @keyframes bubbleFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-22px); }
+        }
+
+        .gc-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 7%;
+            background: rgba(255,255,255,.76);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255,255,255,.85);
+            box-shadow: 0 8px 30px rgba(83,37,65,.07);
+        }
+
+        .gc-logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .gc-logo strong {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: var(--wine);
+            letter-spacing: -1px;
+        }
+
+        .gc-logo span {
+            margin-top: 6px;
+            font-size: 11px;
+            color: #a47c91;
+            letter-spacing: .5px;
+        }
+
+        .gc-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .gc-nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: #49303e;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s ease;
+        }
+
+        .gc-nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 2px;
+            background: var(--rose);
+            transition: .3s ease;
+        }
+
+        .gc-nav-links a:hover,
+        .gc-nav-links a.active { color: var(--wine); }
+        .gc-nav-links a:hover::after,
+        .gc-nav-links a.active::after { width: 100%; }
+
+        .gc-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .gc-action {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--wine);
+            text-decoration: none;
+            font-size: 18px;
+            transition: .3s ease;
+        }
+
+        .gc-action:hover {
+            background: rgba(255,255,255,.8);
+            transform: translateY(-2px);
+        }
+
+        .gc-cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--rose);
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .page-shell {
+            width: min(1200px, 86%);
+            margin: 52px auto 88px;
+        }
+
+        .page-hero {
+            background: rgba(255,255,255,.58);
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 32px;
+            padding: 42px 42px 26px;
+            box-shadow: 0 20px 55px rgba(83,38,66,.08);
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.56);
+            border: 1px solid rgba(255,255,255,.8);
+            color: var(--rose);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-top: 18px;
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 5vw, 64px);
+            color: #4f1837;
+            letter-spacing: -1px;
+        }
+
+        .page-hero p {
+            max-width: 650px;
+            margin-top: 16px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .tip-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,.62);
+            border: 1px solid rgba(255,255,255,.88);
+            border-radius: 26px;
+            padding: 26px 22px;
+            box-shadow: 0 18px 40px rgba(83,38,66,.06);
+        }
+
+        .tip-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255,246,250,.9), rgba(244,229,251,.75));
+            font-size: 24px;
+        }
+
+        .tip-card h3 {
+            margin-top: 18px;
+            font-size: 24px;
+            font-family: Georgia, serif;
+            color: #5b2342;
+        }
+
+        .tip-card p {
+            margin-top: 10px;
+            color: #7d6270;
+            line-height: 1.75;
+            font-size: 14px;
+        }
+
+        .routine-box {
+            margin-top: 30px;
+            background: rgba(255,255,255,.58);
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 30px;
+            padding: 32px 28px;
+            box-shadow: 0 18px 45px rgba(83,38,66,.08);
+        }
+
+        .routine-box h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 3vw, 40px);
+            color: #4f1837;
+            margin-bottom: 18px;
+        }
+
+        .routine-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .routine-item {
+            background: rgba(255,255,255,.75);
+            border-radius: 20px;
+            padding: 18px 16px;
+            border: 1px solid rgba(255,255,255,.8);
+        }
+
+        .routine-item strong {
+            display: block;
+            color: var(--wine);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .routine-item p {
+            color: #745f6d;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .cta-banner {
+            margin-top: 32px;
+            text-align: center;
+            padding: 38px 20px 30px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, rgba(255,237,246,.76), rgba(239,226,252,.70));
+            border: 1px solid rgba(255,255,255,.9);
+            box-shadow: 0 20px 55px rgba(83,38,66,.08);
+        }
+
+        .cta-banner h3 {
+            font-size: clamp(24px, 3vw, 36px);
+            font-family: Georgia, serif;
+            color: #541b39;
+        }
+
+        .cta-banner p {
+            color: #7a5f6d;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            margin-top: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            min-height: 48px;
+            padding: 0 25px;
+            border-radius: 30px;
+            color: white;
+            background: linear-gradient(135deg, #ca5b88, #a93c6d);
+            box-shadow: 0 12px 28px rgba(169,60,109,.23);
+            font-weight: 700;
+        }
+
+        .gc-footer {
+            width: 100%;
+            padding: 60px 7% 25px;
+            background: rgba(255,255,255,.58);
+            border-top: 1px solid rgba(255,255,255,.8);
+        }
+
+        .gc-footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 45px;
+        }
+
+        .gc-footer h2 { color: #74234d; font-family: Georgia, serif; font-size: 27px; }
+        .gc-footer h3 { color: #652044; font-size: 13px; margin-bottom: 15px; }
+        .gc-footer p { max-width: 300px; margin-top: 12px; color: #856f7b; font-size: 12px; line-height: 1.7; }
+        .gc-footer a {
+            display: block;
+            width: fit-content;
+            margin-bottom: 9px;
+            color: #806b77;
+            text-decoration: none;
+            font-size: 12px;
+            transition: .25s ease;
+        }
+        .gc-footer a:hover { color: var(--rose); transform: translateX(3px); }
+
+        .gc-footer-bottom {
+            max-width: 1400px;
+            margin: 45px auto 0;
+            padding-top: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(111,33,73,.09);
+            color: #9a8590;
+            font-size: 11px;
+        }
+
+        @media (max-width: 900px) {
+            .gc-nav-links { display: none; }
+            .tip-grid, .routine-list { grid-template-columns: 1fr; }
+            .gc-footer-grid { grid-template-columns: repeat(2,1fr); }
+        }
+
+        @media (max-width: 520px) {
+            .gc-navbar { padding: 15px 5%; }
+            .gc-actions { gap: 8px; }
+            .page-shell { width: 90%; }
+            .page-hero { padding: 28px 22px 20px; }
+            .gc-footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gc-bg" aria-hidden="true">
+        <div class="gc-bubble gc-b1"></div>
+        <div class="gc-bubble gc-b2"></div>
+        <div class="gc-bubble gc-b3"></div>
+        <div class="gc-bubble gc-b4"></div>
+        <div class="gc-bubble gc-b5"></div>
+        <div class="gc-bubble gc-b6"></div>
+        <div class="gc-bubble gc-b7"></div>
+    </div>
+
+    <header class="gc-navbar">
+        <a href="index.html" class="gc-logo">
+            <strong>GlowCare</strong>
+            <span>Skincare for Your Glow</span>
+        </a>
+
+        <nav class="gc-nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="tips.html" class="active">Skincare Tips</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="gc-actions">
+            <a href="cart.html" class="gc-action" aria-label="Shopping Cart">
+                🛒
+                <span class="gc-cart-count" id="gcCartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-hero">
+            <div class="eyebrow">GlowCare Journal</div>
+            <h1>Skincare Tips for a Healthy Glow</h1>
+            <p>
+                Healthy skin is more than just products. A simple routine, a little consistency,
+                and a few smart habits can make a big difference in how your skin feels and looks.
+            </p>
+        </section>
+
+        <section class="tip-grid">
+            <article class="tip-card">
+                <div class="tip-icon">🌞</div>
+                <h3>Morning Essentials</h3>
+                <p>Start with a gentle cleanse, a lightweight hydration step, and sunscreen to help protect your skin early in the day.</p>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">🌙</div>
+                <h3>Evening Reset</h3>
+                <p>Use a gentle cleanser to remove the day, follow with a nourishing treatment, and seal in moisture before bed.</p>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">💧</div>
+                <h3>Hydration Habit</h3>
+                <p>Skin needs water and barrier support. Keep your routine simple and consistent so your skin stays balanced and comfortable.</p>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">🧴</div>
+                <h3>Know Your Ingredients</h3>
+                <p>Look for ingredients that support your skin goals: calming botanicals, barrier-supporting hydrators, and lightweight glow-boosting formulas.</p>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">🧼</div>
+                <h3>Avoid Overdoing It</h3>
+                <p>Too many products or too much exfoliation can strip the skin. Keep your routine calm, consistent, and tailored to your skin.</p>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">✨</div>
+                <h3>Make It Enjoyable</h3>
+                <p>A routine should feel easy and comforting. When your essentials are kind to your skin, glowing skin becomes part of your everyday ritual.</p>
+            </article>
+        </section>
+
+        <section class="routine-box">
+            <h2>Your Easy Glow Routine</h2>
+            <div class="routine-list">
+                <div class="routine-item">
+                    <strong>Step 1</strong>
+                    <p>Cleanse gently in the morning and evening to refresh skin without irritation.</p>
+                </div>
+                <div class="routine-item">
+                    <strong>Step 2</strong>
+                    <p>Use a serum or treatment that helps target hydration and overall brightness.</p>
+                </div>
+                <div class="routine-item">
+                    <strong>Step 3</strong>
+                    <p>Lock it in with a moisturizer and sunscreen during the day for healthy, protected skin.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <h3>Build a routine that fits your skin.</h3>
+            <p>Browse our glow-friendly essentials designed to support soft, healthy, radiant skin.</p>
+            <a href="products.html" class="cta-button">Explore Products ✨</a>
+        </section>
+    </main>
+
+    <footer class="gc-footer">
+        <div class="gc-footer-grid">
+            <div>
+                <h2>GlowCare</h2>
+                <p>Skincare for your glow. Discover simple, beautiful and skin-loving essentials for your everyday routine.</p>
+                <p>✨ &nbsp; 🌸 &nbsp; 💗 &nbsp; ✨</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="tips.html">Skincare Tips</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Customer Support</h3>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="checkout.html">Checkout</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div>
+                <h3>Stay Glowing ✨</h3>
+                <p>Get skincare inspiration, product updates and GlowCare news.</p>
+                <a href="products.html">Discover Products →</a>
+            </div>
+        </div>
+
+        <div class="gc-footer-bottom">
+            © 2026 GlowCare. All rights reserved. &nbsp; • &nbsp; Made with ♥ for healthy, glowing skin.
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const countElement = document.getElementById("gcCartCount");
+            if (!countElement) return;
+
+            let count = 0;
+            const possibleKeys = ["cart", "cartItems", "glowcareCart", "shoppingCart"];
+
+            for (const key of possibleKeys) {
+                try {
+                    const saved = localStorage.getItem(key);
+                    if (!saved) continue;
+
+                    const parsed = JSON.parse(saved);
+
+                    if (Array.isArray(parsed)) {
+                        count = parsed.reduce((total, item) => total + Number(item.quantity || item.qty || 1), 0);
+                        break;
+                    }
+
+                    if (parsed && typeof parsed === "object") {
+                        count = Object.values(parsed).reduce((total, item) => {
+                            if (typeof item === "number") return total + item;
+                            return total + Number(item.quantity || item.qty || 1);
+                        }, 0);
+                        break;
+                    }
+                } catch (error) {
+                    // Ignore invalid localStorage data
+                }
+            }
+
+            countElement.textContent = count;
+        })();
+    </script>
+</body>
+</html>

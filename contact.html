@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare — Contact</title>
+    <style>
+        :root {
+            --wine: #6f2149;
+            --rose: #b84d78;
+            --pink: #d9789a;
+            --text: #432d3b;
+            --muted: #806b77;
+            --cream: #fffafd;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 8% 18%, rgba(255,190,220,.52), transparent 28%),
+                radial-gradient(circle at 92% 25%, rgba(219,190,248,.48), transparent 30%),
+                radial-gradient(circle at 50% 70%, rgba(255,220,237,.55), transparent 34%),
+                linear-gradient(135deg, #fffafd 0%, #fff2f8 48%, #f7efff 100%);
+        }
+
+        .gc-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .gc-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.96), rgba(255,210,228,.30), rgba(255,255,255,.08));
+            border: 1px solid rgba(255,255,255,.85);
+            box-shadow: inset 0 0 20px rgba(255,255,255,.8), 0 15px 40px rgba(112,47,82,.08);
+            animation: bubbleFloat 9s ease-in-out infinite;
+        }
+
+        .gc-b1 { width: 100px; height: 100px; left: 4%; top: 21%; }
+        .gc-b2 { width: 48px; height: 48px; left: 16%; top: 63%; animation-delay: 2s; }
+        .gc-b3 { width: 130px; height: 130px; right: 3%; top: 28%; animation-delay: 1s; }
+        .gc-b4 { width: 65px; height: 65px; right: 16%; top: 69%; animation-delay: 3s; }
+        .gc-b5 { width: 38px; height: 38px; left: 48%; top: 13%; animation-delay: 4s; }
+        .gc-b6 { width: 76px; height: 76px; left: 7%; bottom: 8%; animation-delay: 2s; }
+        .gc-b7 { width: 52px; height: 52px; right: 8%; bottom: 9%; animation-delay: 5s; }
+
+        @keyframes bubbleFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-22px); }
+        }
+
+        .gc-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 7%;
+            background: rgba(255,255,255,.76);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255,255,255,.85);
+            box-shadow: 0 8px 30px rgba(83,37,65,.07);
+        }
+
+        .gc-logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .gc-logo strong {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: var(--wine);
+            letter-spacing: -1px;
+        }
+
+        .gc-logo span {
+            margin-top: 6px;
+            font-size: 11px;
+            color: #a47c91;
+            letter-spacing: .5px;
+        }
+
+        .gc-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .gc-nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: #49303e;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s ease;
+        }
+
+        .gc-nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 2px;
+            background: var(--rose);
+            transition: .3s ease;
+        }
+
+        .gc-nav-links a:hover,
+        .gc-nav-links a.active { color: var(--wine); }
+        .gc-nav-links a:hover::after,
+        .gc-nav-links a.active::after { width: 100%; }
+
+        .gc-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .gc-action {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--wine);
+            text-decoration: none;
+            font-size: 18px;
+            transition: .3s ease;
+        }
+
+        .gc-action:hover {
+            background: rgba(255,255,255,.8);
+            transform: translateY(-2px);
+        }
+
+        .gc-cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--rose);
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .page-shell {
+            width: min(1200px, 86%);
+            margin: 52px auto 88px;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: .95fr 1.05fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .panel {
+            background: rgba(255,255,255,.58);
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 30px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 55px rgba(83,38,66,.08);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.56);
+            border: 1px solid rgba(255,255,255,.8);
+            color: var(--rose);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-top: 18px;
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 5vw, 64px);
+            color: #4f1837;
+            letter-spacing: -1px;
+        }
+
+        .panel p {
+            margin-top: 18px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .contact-list {
+            margin-top: 28px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .contact-item {
+            padding: 16px 18px;
+            background: rgba(255,255,255,.7);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,.8);
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--wine);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .contact-item span, .contact-item a {
+            color: #5f4a57;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .field label {
+            color: #5f2441;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            border: 1px solid rgba(181,70,116,.28);
+            border-radius: 16px;
+            background: rgba(255,255,255,.72);
+            padding: 14px 16px;
+            color: var(--text);
+            font: inherit;
+            outline: none;
+        }
+
+        .field textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            border: none;
+            min-height: 48px;
+            border-radius: 30px;
+            color: white;
+            background: linear-gradient(135deg, #ca5b88, #a93c6d);
+            box-shadow: 0 12px 28px rgba(169,60,109,.23);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .success-msg {
+            display: none;
+            margin-top: 10px;
+            color: #356d53;
+            background: rgba(220,255,234,.72);
+            border: 1px solid rgba(84,182,122,.36);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 14px;
+        }
+
+        .success-msg.visible {
+            display: block;
+        }
+
+        .gc-footer {
+            width: 100%;
+            padding: 60px 7% 25px;
+            background: rgba(255,255,255,.58);
+            border-top: 1px solid rgba(255,255,255,.8);
+        }
+
+        .gc-footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 45px;
+        }
+
+        .gc-footer h2 { color: #74234d; font-family: Georgia, serif; font-size: 27px; }
+        .gc-footer h3 { color: #652044; font-size: 13px; margin-bottom: 15px; }
+        .gc-footer p { max-width: 300px; margin-top: 12px; color: #856f7b; font-size: 12px; line-height: 1.7; }
+        .gc-footer a {
+            display: block;
+            width: fit-content;
+            margin-bottom: 9px;
+            color: #806b77;
+            text-decoration: none;
+            font-size: 12px;
+            transition: .25s ease;
+        }
+        .gc-footer a:hover { color: var(--rose); transform: translateX(3px); }
+
+        .gc-footer-bottom {
+            max-width: 1400px;
+            margin: 45px auto 0;
+            padding-top: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(111,33,73,.09);
+            color: #9a8590;
+            font-size: 11px;
+        }
+
+        @media (max-width: 900px) {
+            .gc-nav-links { display: none; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .gc-footer-grid { grid-template-columns: repeat(2,1fr); }
+        }
+
+        @media (max-width: 520px) {
+            .gc-navbar { padding: 15px 5%; }
+            .gc-actions { gap: 8px; }
+            .page-shell { width: 90%; }
+            .panel { padding: 24px 18px; }
+            .gc-footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gc-bg" aria-hidden="true">
+        <div class="gc-bubble gc-b1"></div>
+        <div class="gc-bubble gc-b2"></div>
+        <div class="gc-bubble gc-b3"></div>
+        <div class="gc-bubble gc-b4"></div>
+        <div class="gc-bubble gc-b5"></div>
+        <div class="gc-bubble gc-b6"></div>
+        <div class="gc-bubble gc-b7"></div>
+    </div>
+
+    <header class="gc-navbar">
+        <a href="index.html" class="gc-logo">
+            <strong>GlowCare</strong>
+            <span>Skincare for Your Glow</span>
+        </a>
+
+        <nav class="gc-nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="tips.html">Skincare Tips</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+        <div class="gc-actions">
+            <a href="cart.html" class="gc-action" aria-label="Shopping Cart">
+                🛒
+                <span class="gc-cart-count" id="gcCartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="contact-layout">
+            <div class="panel">
+                <div class="eyebrow">Let’s Talk</div>
+                <h1>We’re here to help.</h1>
+                <p>Have a question about routine, products, orders or skincare support? We’d love to hear from you.</p>
+
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <strong>Email</strong>
+                        <a href="mailto:hello@glowcare.com">hello@glowcare.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <strong>Phone</strong>
+                        <a href="tel:+919999999999">+91 99999 99999</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <strong>Location</strong>
+                        <span>GlowCare Studio, 24 Rose Avenue, Bengaluru</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="eyebrow">Send a Message</div>
+                <form id="contactForm">
+                    <div class="field">
+                        <label for="name">Your Name</label>
+                        <input id="name" name="name" type="text" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input id="email" name="email" type="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <div class="success-msg" id="successMessage">Thanks! Your message has been received. Our team will get back to you soon.</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gc-footer">
+        <div class="gc-footer-grid">
+            <div>
+                <h2>GlowCare</h2>
+                <p>Skincare for your glow. Discover simple, beautiful and skin-loving essentials for your everyday routine.</p>
+                <p>✨ &nbsp; 🌸 &nbsp; 💗 &nbsp; ✨</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="tips.html">Skincare Tips</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Customer Support</h3>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="checkout.html">Checkout</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div>
+                <h3>Stay Glowing ✨</h3>
+                <p>Get skincare inspiration, product updates and GlowCare news.</p>
+                <a href="products.html">Discover Products →</a>
+            </div>
+        </div>
+
+        <div class="gc-footer-bottom">
+            © 2026 GlowCare. All rights reserved. &nbsp; • &nbsp; Made with ♥ for healthy, glowing skin.
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const countElement = document.getElementById("gcCartCount");
+            if (!countElement) return;
+
+            let count = 0;
+            const possibleKeys = ["cart", "cartItems", "glowcareCart", "shoppingCart"];
+
+            for (const key of possibleKeys) {
+                try {
+                    const saved = localStorage.getItem(key);
+                    if (!saved) continue;
+
+                    const parsed = JSON.parse(saved);
+
+                    if (Array.isArray(parsed)) {
+                        count = parsed.reduce((total, item) => total + Number(item.quantity || item.qty || 1), 0);
+                        break;
+                    }
+
+                    if (parsed && typeof parsed === "object") {
+                        count = Object.values(parsed).reduce((total, item) => {
+                            if (typeof item === "number") return total + item;
+                            return total + Number(item.quantity || item.qty || 1);
+                        }, 0);
+                        break;
+                    }
+                } catch (error) {
+                    // Ignore invalid localStorage data
+                }
+            }
+
+            countElement.textContent = count;
+        })();
+
+        const contactForm = document.getElementById("contactForm");
+        const successMessage = document.getElementById("successMessage");
+
+        if (contactForm) {
+            contactForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                if (!contactForm.checkValidity()) {
+                    contactForm.reportValidity();
+                    return;
+                }
+
+                successMessage.classList.add("visible");
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>

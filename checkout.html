@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare - Checkout</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h2>GlowCare</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="tips.html">Skincare Tips</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="checkout-section">
+        <div class="checkout-shell">
+            <h1>Checkout</h1>
+            <p>Complete your details to place your order.</p>
+
+            <form id="checkout-form">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+                <label for="address">Delivery Address</label>
+                <textarea id="address" placeholder="Enter your complete address" required></textarea>
+
+                <label for="payment">Payment Method</label>
+                <select id="payment" required>
+                    <option value="">Select payment method</option>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="UPI">UPI</option>
+                </select>
+
+                <h2 id="checkout-total">Total: ₹0</h2>
+
+                <button type="submit">Place Order</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 GlowCare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("glowcareCart")) || [];
+        let total = cart.reduce(function(sum, product) {
+            return sum + Number(product.price);
+        }, 0);
+
+        document.getElementById("checkout-total").textContent = "Total: ₹" + total;
+
+        document.getElementById("checkout-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const payment = document.getElementById("payment").value;
+
+            localStorage.setItem("glowcareCustomerName", name || "Customer");
+            localStorage.setItem("glowcareOrderTotal", total);
+            localStorage.setItem("glowcarePayment", payment);
+            localStorage.removeItem("glowcareCart");
+
+            window.location.href = "order-success.html";
+        });
+    </script>
+</body>
+
+</html>

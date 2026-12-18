@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare - Shopping Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h2>GlowCare</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="tips.html">Skincare Tips</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="cart-page">
+        <div class="section-heading cart-heading">
+            <h1>🛒 Your Shopping Cart</h1>
+            <p>Fresh picks for your glow routine.</p>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="cart-total">
+            <h2>Total: ₹<span id="cart-total">0</span></h2>
+            <button class="checkout-btn" type="button" onclick="window.location.href='checkout.html'">
+                Proceed to Checkout
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 GlowCare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem("glowcareCart")) || [];
+            const cartItems = document.getElementById("cart-items");
+            const totalEl = document.getElementById("cart-total");
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <p>Your cart is empty.</p>
+                        <a href="products.html" class="primary-link">Browse products</a>
+                    </div>
+                `;
+                totalEl.textContent = "0";
+                return;
+            }
+
+            const groupedCart = {};
+
+            cart.forEach(function(product) {
+                if (!groupedCart[product.name]) {
+                    groupedCart[product.name] = {
+                        name: product.name,
+                        price: Number(product.price),
+                        image: product.image,
+                        quantity: 0
+                    };
+                }
+                groupedCart[product.name].quantity += 1;
+            });
+
+            let total = 0;
+
+            cartItems.innerHTML = Object.values(groupedCart).map(function(product) {
+                const subtotal = product.price * product.quantity;
+                total += subtotal;
+
+                return `
+                    <div class="cart-item">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="cart-item-details">
+                            <h3>${product.name}</h3>
+                            <p>₹${product.price} each</p>
+
+                            <div class="quantity-controls">
+                                <button type="button" onclick="updateQuantity('${product.name}', -1)">−</button>
+                                <span>${product.quantity}</span>
+                                <button type="button" onclick="updateQuantity('${product.name}', 1)">+</button>
+                            </div>
+
+                            <p>Subtotal: ₹${subtotal}</p>
+                            <button type="button" class="remove-btn" onclick="removeProduct('${product.name}')">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            totalEl.textContent = total;
+        }
+
+        function updateQuantity(productName, change) {
+            let cart = JSON.parse(localStorage.getItem("glowcareCart")) || [];
+            const productIndex = cart.findIndex(function(item) {
+                return item.name === productName;
+            });
+
+            if (change === 1 && productIndex !== -1) {
+                cart.push({
+                    name: cart[productIndex].name,
+                    price: cart[productIndex].price,
+                    image: cart[productIndex].image
+                });
+            }
+
+            if (change === -1 && productIndex !== -1) {
+                cart.splice(productIndex, 1);
+            }
+
+            localStorage.setItem("glowcareCart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        function removeProduct(productName) {
+            let cart = JSON.parse(localStorage.getItem("glowcareCart")) || [];
+            cart = cart.filter(function(item) {
+                return item.name !== productName;
+            });
+
+            localStorage.setItem("glowcareCart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        document.addEventListener("DOMContentLoaded", renderCart);
+    </script>
+</body>
+
+</html>

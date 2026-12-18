@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GlowCare — Skincare for Your Glow</title>
+
+<style>
+
+/* =========================================================
+   GLOWCARE — BRAND NEW HOME PAGE
+   This page intentionally uses its own CSS.
+   It does NOT depend on the old home-page card styles.
+========================================================= */
+
+:root {
+    --wine: #6c2f4d;
+    --rose: #d06a96;
+    --pink: #eaa8c8;
+    --lavender: #e7d8f9;
+    --peach: #f7d9c8;
+    --text: #472d3b;
+    --muted: #826b76;
+    --cream: #fffafb;
+    --white: rgba(255,255,255,.78);
+    --border: rgba(255,255,255,.88);
+    --shadow: rgba(108, 57, 82, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 14% 16%,
+            rgba(255,222,234,.9),
+            transparent 22%
+        ),
+        radial-gradient(
+            circle at 86% 18%,
+            rgba(231,216,249,.88),
+            transparent 24%
+        ),
+        radial-gradient(
+            circle at 50% 80%,
+            rgba(255,232,242,.82),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #fffafb 0%,
+            #fff2f8 42%,
+            #f8f0ff 100%
+        );
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.8) 0 2px, transparent 2px),
+        radial-gradient(circle at 70% 68%, rgba(255,255,255,.65) 0 2px, transparent 2px);
+    background-size: 200px 200px;
+    opacity: .55;
+}
+
+/* =========================================================
+   BACKGROUND DECORATION
+========================================================= */
+
+.gc-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.gc-bubble {
+    position: absolute;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            rgba(255,255,255,.96),
+            rgba(255,210,228,.30),
+            rgba(255,255,255,.08)
+        );
+
+    border: 1px solid rgba(255,255,255,.85);
+
+    box-shadow:
+        inset 0 0 20px rgba(255,255,255,.8),
+        0 15px 40px rgba(112,47,82,.08);
+
+    animation: bubbleFloat 9s ease-in-out infinite;
+}
+
+.gc-b1 {
+    width: 100px;
+    height: 100px;
+    left: 4%;
+    top: 21%;
+}
+
+.gc-b2 {
+    width: 48px;
+    height: 48px;
+    left: 16%;
+    top: 63%;
+    animation-delay: 2s;
+}
+
+.gc-b3 {
+    width: 130px;
+    height: 130px;
+    right: 3%;
+    top: 28%;
+    animation-delay: 1s;
+}
+
+.gc-b4 {
+    width: 65px;
+    height: 65px;
+    right: 16%;
+    top: 69%;
+    animation-delay: 3s;
+}
+
+.gc-b5 {
+    width: 38px;
+    height: 38px;
+    left: 48%;
+    top: 13%;
+    animation-delay: 4s;
+}
+
+.gc-b6 {
+    width: 76px;
+    height: 76px;
+    left: 7%;
+    bottom: 8%;
+    animation-delay: 2s;
+}
+
+.gc-b7 {
+    width: 52px;
+    height: 52px;
+    right: 8%;
+    bottom: 9%;
+    animation-delay: 5s;
+}
+
+@keyframes bubbleFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-22px);
+    }
+}
+
+.gc-petal {
+    position: absolute;
+    width: 30px;
+    height: 15px;
+
+    border-radius: 100% 0 100% 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffc4db,
+            #ec7fa7
+        );
+
+    opacity: .55;
+
+    animation: petalFloat 11s ease-in-out infinite;
+}
+
+.gc-p1 {
+    left: 11%;
+    top: 36%;
+}
+
+.gc-p2 {
+    right: 18%;
+    top: 58%;
+    animation-delay: 3s;
+}
+
+.gc-p3 {
+    right: 30%;
+    bottom: 17%;
+    animation-delay: 5s;
+}
+
+.gc-p4 {
+    left: 36%;
+    bottom: 25%;
+    animation-delay: 2s;
+}
+
+@keyframes petalFloat {
+    0%,100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(80deg);
+    }
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.gc-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 7%;
+
+    background:
+        rgba(255,255,255,.76);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.85);
+
+    box-shadow:
+        0 8px 30px rgba(83,37,65,.07);
+}
+
+.gc-logo {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.gc-logo strong {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: var(--wine);
+    letter-spacing: -1px;
+}
+
+.gc-logo span {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #a47c91;
+    letter-spacing: .5px;
+}
+
+.gc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.gc-nav-links a {
+    position: relative;
+
+    text-decoration: none;
+    color: #49303e;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: .3s ease;
+}
+
+.gc-nav-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--rose);
+
+    transition: .3s ease;
+}
+
+.gc-nav-links a:hover,
+.gc-nav-links a.active {
+    color: var(--wine);
+}
+
+.gc-nav-links a:hover::after,
+.gc-nav-links a.active::after {
+    width: 100%;
+}
+
+.gc-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.gc-action {
+    position: relative;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: var(--wine);
+    text-decoration: none;
+
+    font-size: 18px;
+
+    transition: .3s ease;
+}
+
+.gc-action:hover {
+    background: rgba(255,255,255,.8);
+    transform: translateY(-2px);
+}
+
+.gc-cart-count {
+    position: absolute;
+
+    top: -2px;
+    right: -2px;
+
+    min-width: 16px;
+    height: 16px;
+
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--rose);
+    color: white;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.gc-hero {
+    position: relative;
+
+    min-height: 610px;
+
+    width: 86%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 40px;
+}
+
+.gc-hero-content {
+    position: relative;
+    z-index: 5;
+
+    padding: 70px 0;
+}
+
+.gc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.56);
+
+    border: 1px solid rgba(255,255,255,.8);
+
+    color: var(--rose);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.gc-hero h1 {
+    margin-top: 22px;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(52px, 6vw, 82px);
+
+    line-height: .98;
+
+    color: #4f1837;
+
+    letter-spacing: -2px;
+}
+
+.gc-hero h1 span {
+    color: var(--rose);
+    font-style: italic;
+}
+
+.gc-hero-description {
+    max-width: 560px;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.gc-buttons {
+    display: flex;
+    gap: 13px;
+
+    margin-top: 30px;
+
+    flex-wrap: wrap;
+}
+
+.gc-primary-btn,
+.gc-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 0 25px;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: .35s ease;
+}
+
+.gc-primary-btn {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d97ea4,
+            #b65a84
+        );
+
+    box-shadow:
+        0 12px 28px rgba(169,60,109,.23);
+}
+
+.gc-primary-btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 18px 35px rgba(169,60,109,.30);
+}
+
+.gc-secondary-btn {
+    color: var(--wine);
+
+    background:
+        rgba(255,255,255,.55);
+
+    border:
+        1px solid rgba(177,73,117,.38);
+}
+
+.gc-secondary-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* Hero visual */
+
+.gc-hero-visual {
+    position: relative;
+
+    height: 520px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gc-glow-circle {
+    position: absolute;
+
+    width: 410px;
+    height: 410px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.96) 0%,
+            rgba(255,207,228,.62) 45%,
+            rgba(221,199,244,.40) 70%,
+            transparent 74%
+        );
+
+    box-shadow:
+        0 25px 70px rgba(160,76,124,.13);
+}
+
+.gc-product-stage {
+    position: relative;
+
+    width: 330px;
+    height: 420px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 3;
+}
+
+.gc-stage-card {
+    position: absolute;
+
+    width: 240px;
+    height: 320px;
+
+    border-radius: 120px 120px 38px 38px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.9),
+            rgba(249,224,237,.72),
+            rgba(233,224,255,.68)
+        );
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    box-shadow:
+        0 30px 65px rgba(89,38,67,.16);
+
+    transform: rotate(-5deg);
+
+    animation: stageFloat 5s ease-in-out infinite;
+}
+
+.gc-stage-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 88px;
+    height: 70px;
+
+    top: -52px;
+    left: 76px;
+
+    border-radius: 14px 14px 5px 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b98199,
+            #f4dce6,
+            #b36e8d
+        );
+}
+
+.gc-stage-label {
+    position: absolute;
+
+    left: 30px;
+    right: 30px;
+
+    top: 125px;
+
+    padding: 18px 8px;
+
+    text-align: center;
+
+    border-top: 1px solid #e4bdcf;
+    border-bottom: 1px solid #e4bdcf;
+
+    font-family: Georgia, serif;
+
+    color: #8d315d;
+    font-size: 21px;
+}
+
+.gc-stage-label small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: #a17b8c;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@keyframes stageFloat {
+    0%,100% {
+        transform: rotate(-5deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-2deg) translateY(-13px);
+    }
+}
+
+.gc-floating-note {
+    position: absolute;
+
+    padding: 13px 18px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.68);
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 15px 35px rgba(85,38,65,.10);
+
+    color: var(--wine);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    z-index: 5;
+}
+
+.gc-note-one {
+    top: 85px;
+    right: 2px;
+}
+
+.gc-note-two {
+    bottom: 85px;
+    left: 10px;
+}
+
+.gc-note-three {
+    right: 40px;
+    bottom: 25px;
+}
+
+/* =========================================================
+   TRUST BAR
+========================================================= */
+
+.gc-trust {
+    width: 86%;
+    max-width: 1400px;
+
+    margin: -18px auto 80px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 0;
+
+    background: rgba(255,255,255,.64);
+
+    border:
+        1px solid rgba(255,255,255,.9);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 18px 45px rgba(83,38,66,.08);
+}
+
+.gc-trust-item {
+    padding: 20px;
+
+    text-align: center;
+
+    border-right:
+        1px solid rgba(111,33,73,.08);
+}
+
+.gc-trust-item:last-child {
+    border-right: none;
+}
+
+.gc-trust-icon {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.gc-trust-item strong {
+    display: block;
+
+    color: var(--wine);
+
+    font-size: 13px;
+}
+
+.gc-trust-item span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #947d89;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   COMMON SECTION
+========================================================= */
+
+.gc-section {
+    width: 86%;
+    max-width: 1400px;
+
+    margin: 0 auto 95px;
+}
+
+.gc-section-heading {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+.gc-section-heading small {
+    color: var(--rose);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.gc-section-heading h2 {
+    margin-top: 9px;
+
+    color: #541b39;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(34px, 4vw, 48px);
+}
+
+.gc-section-heading p {
+    max-width: 560px;
+
+    margin: 12px auto 0;
+
+    color: #806b77;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   FEATURED PRODUCTS
+   IMPORTANT: SIMPLE 3-COLUMN GRID
+========================================================= */
+
+.gc-products {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 26px;
+
+    align-items: stretch;
+}
+
+/* Each card is independent and cannot overlap */
+
+.gc-product-card {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.78),
+            rgba(255,248,251,.9)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.9);
+
+    box-shadow:
+        0 20px 50px rgba(103,58,80,.10);
+
+    backdrop-filter: blur(18px);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.gc-product-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 28px 60px rgba(83,38,66,.14);
+}
+
+/* Soft glow inside each card */
+
+.gc-product-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -100px;
+    right: -70px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.85),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+/* Image area */
+
+.gc-product-image {
+    position: relative;
+
+    width: calc(100% - 24px);
+    height: 280px;
+
+    margin: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.88),
+            rgba(250,229,240,.55),
+            rgba(242,232,252,.58)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.85);
+}
+
+.gc-product-image::before {
+    content: "";
+
+    position: absolute;
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.78),
+            transparent 68%
+        );
+}
+
+.gc-product-image img {
+    position: relative;
+    z-index: 2;
+
+    width: 62%;
+    height: 76%;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    transition:
+        transform .5s ease,
+        filter .5s ease;
+}
+
+.gc-product-card:hover
+.gc-product-image img {
+    transform: scale(1.07) translateY(-5px);
+
+    filter:
+        drop-shadow(
+            0 14px 18px rgba(74,32,57,.12)
+        );
+}
+
+/* Product information */
+
+.gc-product-info {
+    position: relative;
+    z-index: 3;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px 25px 25px;
+
+    text-align: center;
+}
+
+.gc-product-category {
+    display: inline-block;
+
+    align-self: center;
+
+    margin-bottom: 11px;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: rgba(255,231,241,.72);
+
+    color: #a33c68;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.gc-product-info h3 {
+    color: #5c2342;
+
+    font-family: Georgia, serif;
+
+    font-size: 23px;
+
+    line-height: 1.2;
+}
+
+.gc-product-info p {
+    min-height: 46px;
+
+    margin-top: 9px;
+
+    color: #806b77;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+.gc-product-meta {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 18px;
+
+    padding-top: 16px;
+
+    border-top:
+        1px solid rgba(111,33,73,.09);
+}
+
+.gc-product-price {
+    color: #a52f62;
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.gc-product-rating {
+    color: #d49a38;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+.gc-view-product {
+    width: 100%;
+
+    margin-top: 18px;
+
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(181,70,116,.42);
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,.40);
+
+    color: #9d3b67;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: .3s ease;
+}
+
+.gc-view-product span {
+    margin-left: 8px;
+
+    transition: .3s ease;
+}
+
+.gc-view-product:hover {
+    background: #fff;
+
+    border-color: #b84d78;
+
+    transform: translateY(-2px);
+}
+
+.gc-view-product:hover span {
+    transform: translateX(5px);
+}
+
+/* =========================================================
+   WHY GLOWCARE
+========================================================= */
+
+.gc-why {
+    display: grid;
+
+    grid-template-columns: 1.05fr .95fr;
+
+    gap: 45px;
+
+    align-items: center;
+
+    padding: 55px;
+
+    border-radius: 35px;
+
+    background:
+        rgba(255,255,255,.52);
+
+    border:
+        1px solid rgba(255,255,255,.88);
+
+    box-shadow:
+        0 20px 55px rgba(83,38,66,.08);
+
+    backdrop-filter: blur(18px);
+}
+
+.gc-why-label {
+    color: var(--rose);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.gc-why h2 {
+    margin-top: 10px;
+
+    color: #541b39;
+
+    font-family: Georgia, serif;
+
+    font-size: 46px;
+
+    line-height: 1.05;
+}
+
+.gc-why > div:first-child > p {
+    max-width: 570px;
+
+    margin-top: 18px;
+
+    color: #806b77;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+.gc-features {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 28px;
+}
+
+.gc-feature {
+    padding: 18px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255,255,255,.55);
+
+    border:
+        1px solid rgba(255,255,255,.8);
+}
+
+.gc-feature-icon {
+    font-size: 22px;
+}
+
+.gc-feature strong {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #652044;
+
+    font-size: 13px;
+}
+
+.gc-feature p {
+    margin-top: 5px;
+
+    color: #8c7782;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+/* Why visual */
+
+.gc-why-visual {
+    position: relative;
+
+    min-height: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gc-why-circle {
+    width: 310px;
+    height: 310px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff,
+            #f9dce9 48%,
+            #eadcf5 75%
+        );
+
+    box-shadow:
+        0 25px 60px rgba(105,44,78,.13);
+}
+
+.gc-why-circle::before {
+    content: "GLOW";
+
+    position: absolute;
+
+    transform: translate(94px, 100px);
+
+    font-family: Georgia, serif;
+
+    color: #a53b69;
+
+    font-size: 38px;
+    font-style: italic;
+}
+
+.gc-why-circle::after {
+    content: "simple • beautiful • everyday";
+
+    position: absolute;
+
+    transform: translate(76px, 155px);
+
+    color: #9c7c8c;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+}
+
+/* =========================================================
+   ROUTINE
+========================================================= */
+
+.gc-routine {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.gc-routine-card {
+    position: relative;
+
+    padding: 32px 27px;
+
+    min-height: 210px;
+
+    border-radius: 28px;
+
+    background:
+        rgba(255,255,255,.54);
+
+    border:
+        1px solid rgba(255,255,255,.86);
+
+    box-shadow:
+        0 15px 40px rgba(83,38,66,.07);
+
+    backdrop-filter: blur(15px);
+
+    transition: .35s ease;
+}
+
+.gc-routine-card:hover {
+    transform: translateY(-6px);
+
+    background:
+        rgba(255,255,255,.72);
+}
+
+.gc-routine-number {
+    color: #d47b9a;
+
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+}
+
+.gc-routine-card h3 {
+    margin-top: 10px;
+
+    color: #5d2343;
+
+    font-family: Georgia, serif;
+
+    font-size: 23px;
+}
+
+.gc-routine-card p {
+    margin-top: 9px;
+
+    color: #806b77;
+
+    font-size: 13px;
+
+    line-height: 1.65;
+}
+
+/* =========================================================
+   GLOW PROMISE
+========================================================= */
+
+.gc-promise {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 34px;
+}
+
+.gc-promise-card {
+    position: relative;
+
+    padding: 26px 22px;
+
+    border-radius: 26px;
+
+    background:
+        rgba(255,255,255,.58);
+
+    border:
+        1px solid rgba(255,255,255,.9);
+
+    box-shadow:
+        0 16px 42px rgba(83,38,66,.07);
+}
+
+.gc-promise-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,246,250,.9),
+            rgba(244,229,251,.75)
+        );
+
+    font-size: 22px;
+}
+
+.gc-promise-card h3 {
+    margin-top: 18px;
+
+    color: #5d2343;
+
+    font-family: Georgia, serif;
+
+    font-size: 24px;
+}
+
+.gc-promise-card p {
+    margin-top: 8px;
+
+    color: #806b77;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+/* =========================================================
+   TESTIMONIALS
+========================================================= */
+
+.gc-testimonials {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 28px;
+}
+
+.gc-testimonial {
+    padding: 28px 22px;
+
+    border-radius: 28px;
+
+    background:
+        rgba(255,255,255,.62);
+
+    border:
+        1px solid rgba(255,255,255,.9);
+
+    box-shadow:
+        0 16px 42px rgba(83,38,66,.06);
+}
+
+.gc-testimonial-stars {
+    color: #d49a38;
+
+    letter-spacing: 2px;
+
+    font-size: 13px;
+}
+
+.gc-testimonial p {
+    margin-top: 16px;
+
+    color: #6d5361;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.gc-testimonial strong {
+    display: block;
+
+    margin-top: 18px;
+
+    color: #612544;
+
+    font-size: 13px;
+}
+
+.gc-testimonial span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #9a7e8b;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.gc-cta {
+    width: 86%;
+    max-width: 1200px;
+
+    margin: 0 auto 90px;
+
+    padding: 55px 35px;
+
+    text-align: center;
+
+    border-radius: 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,237,246,.76),
+            rgba(239,226,252,.70)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.9);
+
+    box-shadow:
+        0 20px 55px rgba(83,38,66,.08);
+}
+
+.gc-cta h2 {
+    color: #541b39;
+
+    font-family: Georgia, serif;
+
+    font-size: 42px;
+}
+
+.gc-cta p {
+    max-width: 550px;
+
+    margin: 12px auto 25px;
+
+    color: #806b77;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.gc-footer {
+    width: 100%;
+
+    padding: 60px 7% 25px;
+
+    background:
+        rgba(255,255,255,.58);
+
+    border-top:
+        1px solid rgba(255,255,255,.8);
+}
+
+.gc-footer-grid {
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 1fr 1fr 1fr;
+
+    gap: 45px;
+}
+
+.gc-footer h2 {
+    color: #74234d;
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+}
+
+.gc-footer h3 {
+    color: #652044;
+
+    font-size: 13px;
+
+    margin-bottom: 15px;
+}
+
+.gc-footer p {
+    max-width: 300px;
+
+    margin-top: 12px;
+
+    color: #856f7b;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.gc-footer a {
+    display: block;
+
+    width: fit-content;
+
+    margin-bottom: 9px;
+
+    color: #806b77;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    transition: .25s ease;
+}
+
+.gc-footer a:hover {
+    color: var(--rose);
+    transform: translateX(3px);
+}
+
+.gc-footer-bottom {
+    max-width: 1400px;
+
+    margin: 45px auto 0;
+    padding-top: 20px;
+
+    text-align: center;
+
+    border-top:
+        1px solid rgba(111,33,73,.09);
+
+    color: #9a8590;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .gc-nav-links {
+        gap: 18px;
+    }
+
+    .gc-hero {
+        width: 90%;
+    }
+
+    .gc-products {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .gc-product-image {
+        height: 240px;
+    }
+
+    .gc-product-info {
+        padding: 20px 16px 22px;
+    }
+
+    .gc-product-info h3 {
+        font-size: 20px;
+    }
+
+    .gc-why {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .gc-navbar {
+        padding: 15px 5%;
+    }
+
+    .gc-nav-links {
+        display: none;
+    }
+
+    .gc-hero {
+        width: 90%;
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        padding-top: 30px;
+    }
+
+    .gc-hero-content {
+        padding-bottom: 20px;
+    }
+
+    .gc-hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .gc-buttons {
+        justify-content: center;
+    }
+
+    .gc-hero-visual {
+        height: 450px;
+    }
+
+    .gc-trust {
+        width: 90%;
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .gc-trust-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .gc-trust-item:nth-child(-n+2) {
+        border-bottom:
+            1px solid rgba(111,33,73,.08);
+    }
+
+    .gc-section {
+        width: 90%;
+    }
+
+    .gc-products {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .gc-product-card {
+        max-width: 500px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .gc-product-image {
+        height: 300px;
+    }
+
+    .gc-why {
+        grid-template-columns: 1fr;
+    }
+
+    .gc-why-visual {
+        min-height: 300px;
+    }
+
+    .gc-routine {
+        grid-template-columns: 1fr;
+    }
+
+    .gc-promise,
+    .gc-testimonials {
+        grid-template-columns: 1fr;
+    }
+
+    .gc-footer-grid {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media (max-width: 520px) {
+
+    .gc-logo strong {
+        font-size: 25px;
+    }
+
+    .gc-logo span {
+        font-size: 9px;
+    }
+
+    .gc-actions {
+        gap: 8px;
+    }
+
+    .gc-hero h1 {
+        font-size: 52px;
+    }
+
+    .gc-hero-visual {
+        height: 390px;
+    }
+
+    .gc-glow-circle {
+        width: 300px;
+        height: 300px;
+    }
+
+    .gc-product-stage {
+        transform: scale(.82);
+    }
+
+    .gc-floating-note {
+        display: none;
+    }
+
+    .gc-trust {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gc-trust-item {
+        padding: 15px 8px;
+    }
+
+    .gc-why {
+        padding: 28px 20px;
+    }
+
+    .gc-why h2 {
+        font-size: 37px;
+    }
+
+    .gc-features {
+        grid-template-columns: 1fr;
+    }
+
+    .gc-why-circle {
+        width: 250px;
+        height: 250px;
+    }
+
+    .gc-why-circle::before {
+        transform: translate(74px, 78px);
+        font-size: 31px;
+    }
+
+    .gc-why-circle::after {
+        transform: translate(52px, 125px);
+        font-size: 8px;
+    }
+
+    .gc-cta {
+        width: 90%;
+        padding: 40px 20px;
+    }
+
+    .gc-cta h2 {
+        font-size: 34px;
+    }
+
+    .gc-footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- ========================================================
+     BACKGROUND
+========================================================= -->
+
+<div class="gc-bg" aria-hidden="true">
+
+    <div class="gc-bubble gc-b1"></div>
+    <div class="gc-bubble gc-b2"></div>
+    <div class="gc-bubble gc-b3"></div>
+    <div class="gc-bubble gc-b4"></div>
+    <div class="gc-bubble gc-b5"></div>
+    <div class="gc-bubble gc-b6"></div>
+    <div class="gc-bubble gc-b7"></div>
+
+    <div class="gc-petal gc-p1"></div>
+    <div class="gc-petal gc-p2"></div>
+    <div class="gc-petal gc-p3"></div>
+    <div class="gc-petal gc-p4"></div>
+
+</div>
+
+
+<!-- ========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="gc-navbar">
+
+    <a href="index.html" class="gc-logo">
+
+        <strong>GlowCare</strong>
+
+        <span>Skincare for Your Glow</span>
+
+    </a>
+
+
+    <nav class="gc-nav-links">
+
+        <a href="index.html" class="active">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="tips.html">
+            Skincare Tips
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <div class="gc-actions">
+
+        <a
+            href="cart.html"
+            class="gc-action"
+            aria-label="Shopping Cart">
+
+            🛒
+
+            <span
+                class="gc-cart-count"
+                id="gcCartCount">
+                0
+            </span>
+
+        </a>
+
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+<!-- ========================================================
+     HERO
+========================================================= -->
+
+<section class="gc-hero">
+
+
+    <div class="gc-hero-content">
+
+        <div class="gc-eyebrow">
+            ✦ Discover Your Glow
+        </div>
+
+
+        <h1>
+            Your Skin
+            <br>
+            Deserves
+            <br>
+            <span>The Best.</span>
+        </h1>
+
+
+        <p class="gc-hero-description">
+
+            Simple. Effective. Beautiful.
+
+            <br>
+
+            Discover skincare essentials
+            designed to make your everyday
+            routine feel special.
+
+        </p>
+
+
+        <div class="gc-buttons">
+
+            <a
+                href="products.html"
+                class="gc-primary-btn">
+
+                Shop Now ✨
+
+            </a>
+
+
+            <a
+                href="#featured"
+                class="gc-secondary-btn">
+
+                Explore GlowCare
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO VISUAL -->
+
+    <div class="gc-hero-visual">
+
+        <div class="gc-glow-circle"></div>
+
+
+        <div class="gc-product-stage">
+
+            <div class="gc-stage-card">
+
+                <div class="gc-stage-label">
+
+                    GlowCare
+
+                    <small>
+                        skincare essentials
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="gc-floating-note gc-note-one">
+            ✨ Everyday Glow
+        </div>
+
+
+        <div class="gc-floating-note gc-note-two">
+            🌸 Gentle Care
+        </div>
+
+
+        <div class="gc-floating-note gc-note-three">
+            💗 Skin Loving
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     TRUST BAR
+========================================================= -->
+
+<section class="gc-trust">
+
+    <div class="gc-trust-item">
+
+        <div class="gc-trust-icon">
+            🌿
+        </div>
+
+        <strong>
+            Gentle Care
+        </strong>
+
+        <span>
+            Everyday skincare
+        </span>
+
+    </div>
+
+
+    <div class="gc-trust-item">
+
+        <div class="gc-trust-icon">
+            ✨
+        </div>
+
+        <strong>
+            Glow Focused
+        </strong>
+
+        <span>
+            Simple routines
+        </span>
+
+    </div>
+
+
+    <div class="gc-trust-item">
+
+        <div class="gc-trust-icon">
+            💗
+        </div>
+
+        <strong>
+            Skin Loving
+        </strong>
+
+        <span>
+            Made for daily care
+        </span>
+
+    </div>
+
+
+    <div class="gc-trust-item">
+
+        <div class="gc-trust-icon">
+            🛍️
+        </div>
+
+        <strong>
+            Easy Shopping
+        </strong>
+
+        <span>
+            Simple & smooth
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     FEATURED PRODUCTS
+========================================================= -->
+
+<section
+    class="gc-section"
+    id="featured">
+
+
+    <div class="gc-section-heading">
+
+        <small>
+            Our Favorites
+        </small>
+
+        <h2>
+            Featured Skincare
+        </h2>
+
+        <p>
+            Discover simple everyday essentials
+            for a beautiful, comfortable glow.
+        </p>
+
+    </div>
+
+
+    <!-- THIS IS THE IMPORTANT PART:
+         EXACTLY THREE COLUMNS ON DESKTOP -->
+
+    <div class="gc-products">
+
+
+        <!-- PRODUCT 1 -->
+
+        <article class="gc-product-card">
+
+
+            <div class="gc-product-image">
+
+                <img
+                    src="images/facewash.jpg"
+                    alt="Gentle Face Wash">
+
+            </div>
+
+
+            <div class="gc-product-info">
+
+
+                <span class="gc-product-category">
+                    Cleanses
+                </span>
+
+
+                <h3>
+                    Gentle Face Wash
+                </h3>
+
+
+                <p>
+                    A gentle cleanser for
+                    fresh and clean skin.
+                </p>
+
+
+                <div class="gc-product-meta">
+
+                    <span class="gc-product-price">
+                        ₹299
+                    </span>
+
+                    <span class="gc-product-rating">
+                        ★★★★★
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="facewash.html"
+                    class="gc-view-product">
+
+                    View Product
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 2 -->
+
+        <article class="gc-product-card">
+
+
+            <div class="gc-product-image">
+
+                <img
+                    src="images/serum.jpg"
+                    alt="Glow Serum">
+
+            </div>
+
+
+            <div class="gc-product-info">
+
+
+                <span class="gc-product-category">
+                    Brightens
+                </span>
+
+
+                <h3>
+                    Glow Serum
+                </h3>
+
+
+                <p>
+                    A lightweight serum for
+                    a healthy-looking glow.
+                </p>
+
+
+                <div class="gc-product-meta">
+
+                    <span class="gc-product-price">
+                        ₹499
+                    </span>
+
+                    <span class="gc-product-rating">
+                        ★★★★★
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="serum.html"
+                    class="gc-view-product">
+
+                    View Product
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 3 -->
+
+        <article class="gc-product-card">
+
+
+            <div class="gc-product-image">
+
+                <img
+                    src="images/moisturizer.jpg"
+                    alt="Hydrating Moisturizer">
+
+            </div>
+
+
+            <div class="gc-product-info">
+
+
+                <span class="gc-product-category">
+                    Hydrates
+                </span>
+
+
+                <h3>
+                    Hydrating Moisturizer
+                </h3>
+
+
+                <p>
+                    Helps keep your skin
+                    soft, smooth and hydrated.
+                </p>
+
+
+                <div class="gc-product-meta">
+
+                    <span class="gc-product-price">
+                        ₹349
+                    </span>
+
+                    <span class="gc-product-rating">
+                        ★★★★★
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="moisturizer.html"
+                    class="gc-view-product">
+
+                    View Product
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     WHY GLOWCARE
+========================================================= -->
+
+<section class="gc-section">
+
+
+    <div class="gc-why">
+
+
+        <div>
+
+            <div class="gc-why-label">
+                Why GlowCare?
+            </div>
+
+
+            <h2>
+                Your Routine.
+                <br>
+                Your Glow.
+            </h2>
+
+
+            <p>
+
+                GlowCare makes skincare feel
+                simple, beautiful and enjoyable.
+                Discover everyday essentials and
+                build a routine that fits naturally
+                into your day.
+
+            </p>
+
+
+            <div class="gc-features">
+
+
+                <div class="gc-feature">
+
+                    <div class="gc-feature-icon">
+                        🌿
+                    </div>
+
+                    <strong>
+                        Simple Choices
+                    </strong>
+
+                    <p>
+                        Easy-to-understand
+                        skincare essentials.
+                    </p>
+
+                </div>
+
+
+                <div class="gc-feature">
+
+                    <div class="gc-feature-icon">
+                        ✨
+                    </div>
+
+                    <strong>
+                        Everyday Glow
+                    </strong>
+
+                    <p>
+                        Products for your
+                        daily routine.
+                    </p>
+
+                </div>
+
+
+                <div class="gc-feature">
+
+                    <div class="gc-feature-icon">
+                        💗
+                    </div>
+
+                    <strong>
+                        Gentle Care
+                    </strong>
+
+                    <p>
+                        Comfortable
+                        everyday skincare.
+                    </p>
+
+                </div>
+
+
+                <div class="gc-feature">
+
+                    <div class="gc-feature-icon">
+                        🛍️
+                    </div>
+
+                    <strong>
+                        Easy Shopping
+                    </strong>
+
+                    <p>
+                        Smooth browsing,
+                        cart and checkout.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="gc-why-visual">
+
+            <div class="gc-why-circle"></div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     SKINCARE ROUTINE
+========================================================= -->
+
+<section class="gc-section">
+
+
+    <div class="gc-section-heading">
+
+        <small>
+            Your Glow Routine
+        </small>
+
+        <h2>
+            Keep It Simple
+        </h2>
+
+        <p>
+            Three simple steps to make
+            skincare easier every day.
+        </p>
+
+    </div>
+
+
+    <div class="gc-routine">
+
+
+        <div class="gc-routine-card">
+
+            <div class="gc-routine-number">
+                01
+            </div>
+
+            <h3>
+                Cleanse
+            </h3>
+
+            <p>
+                Start with a gentle cleanser
+                to refresh your skin and
+                prepare it for your routine.
+            </p>
+
+        </div>
+
+
+        <div class="gc-routine-card">
+
+            <div class="gc-routine-number">
+                02
+            </div>
+
+            <h3>
+                Treat
+            </h3>
+
+            <p>
+                Add a lightweight serum
+                to give your skin the care
+                it needs.
+            </p>
+
+        </div>
+
+
+        <div class="gc-routine-card">
+
+            <div class="gc-routine-number">
+                03
+            </div>
+
+            <h3>
+                Hydrate
+            </h3>
+
+            <p>
+                Finish with moisturizer
+                to keep your skin soft
+                and comfortable.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     GLOW PROMISE
+========================================================= -->
+
+<section class="gc-section">
+
+    <div class="gc-section-heading">
+
+        <small>
+            Glow Promise
+        </small>
+
+        <h2>
+            Thoughtful Care for Every Day
+        </h2>
+
+        <p>
+            Every GlowCare formula is designed to feel easy,
+            gentle and genuinely good for your skin.
+        </p>
+
+    </div>
+
+    <div class="gc-promise">
+
+        <div class="gc-promise-card">
+
+            <div class="gc-promise-icon">
+                🌿
+            </div>
+
+            <h3>
+                Gentle Formulas
+            </h3>
+
+            <p>
+                Soft, skin-friendly essentials created to support
+                a calm and comfortable routine every day.
+            </p>
+
+        </div>
+
+
+        <div class="gc-promise-card">
+
+            <div class="gc-promise-icon">
+                ✨
+            </div>
+
+            <h3>
+                Real Glow
+            </h3>
+
+            <p>
+                Balanced hydration and daily care that help skin look
+                healthy, fresh and naturally radiant.
+            </p>
+
+        </div>
+
+
+        <div class="gc-promise-card">
+
+            <div class="gc-promise-icon">
+                💗
+            </div>
+
+            <h3>
+                Easy Rituals
+            </h3>
+
+            <p>
+                Simple steps and thoughtful products that make glowing
+                skin feel effortless and enjoyable.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     TESTIMONIALS
+========================================================= -->
+
+<section class="gc-section">
+
+    <div class="gc-section-heading">
+
+        <small>
+            Real Results
+        </small>
+
+        <h2>
+            Loved by Our Community
+        </h2>
+
+        <p>
+            Skincare that feels simple, looks beautiful and works
+            beautifully into real routines.
+        </p>
+
+    </div>
+
+    <div class="gc-testimonials">
+
+        <div class="gc-testimonial">
+
+            <div class="gc-testimonial-stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “I finally have a routine I actually enjoy. The face wash
+                feels gentle and my skin looks fresh every morning.”
+            </p>
+
+            <strong>
+                Aisha M.
+            </strong>
+
+            <span>
+                Sensitive Skin
+            </span>
+
+        </div>
+
+
+        <div class="gc-testimonial">
+
+            <div class="gc-testimonial-stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “The serum gives me that healthy glow without feeling heavy.
+                It fits perfectly into my busy everyday life.”
+            </p>
+
+            <strong>
+                Riya S.
+            </strong>
+
+            <span>
+                Daily Glow
+            </span>
+
+        </div>
+
+
+        <div class="gc-testimonial">
+
+            <div class="gc-testimonial-stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “Everything feels thoughtfully made. My skin feels softer,
+                calmer and more balanced with each use.”
+            </p>
+
+            <strong>
+                Zara K.
+            </strong>
+
+            <span>
+                Balanced Routine
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     CTA
+========================================================= -->
+
+<section class="gc-cta">
+
+    <h2>
+        Ready to Find Your Glow?
+    </h2>
+
+    <p>
+        Explore our skincare collection
+        and discover your everyday essentials.
+    </p>
+
+    <a
+        href="products.html"
+        class="gc-primary-btn">
+
+        Explore Products ✨
+
+    </a>
+
+</section>
+
+
+</main>
+
+
+<!-- ========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="gc-footer">
+
+
+    <div class="gc-footer-grid">
+
+
+        <div>
+
+            <h2>
+                GlowCare
+            </h2>
+
+            <p>
+                Skincare for your glow.
+                Discover simple, beautiful
+                and skin-loving essentials
+                for your everyday routine.
+            </p>
+
+            <p>
+                ✨ &nbsp; 🌸 &nbsp; 💗 &nbsp; ✨
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Products
+            </a>
+
+            <a href="tips.html">
+                Skincare Tips
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Customer Support
+            </h3>
+
+            <a href="cart.html">
+                Shopping Cart
+            </a>
+
+            <a href="checkout.html">
+                Checkout
+            </a>
+
+            <a href="contact.html">
+                Contact Us
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Stay Glowing ✨
+            </h3>
+
+            <p>
+                Get skincare inspiration,
+                new product updates and
+                GlowCare news.
+            </p>
+
+            <a href="products.html">
+                Discover Products →
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="gc-footer-bottom">
+
+        © 2026 GlowCare.
+        All rights reserved.
+        &nbsp; • &nbsp;
+        Made with ♥ for healthy,
+        glowing skin.
+
+    </div>
+
+
+</footer>
+
+
+<!-- ========================================================
+     SMALL CART COUNT SCRIPT
+========================================================= -->
+
+<script>
+
+(function () {
+
+    const countElement =
+        document.getElementById("gcCartCount");
+
+    if (!countElement) return;
+
+
+    let count = 0;
+
+
+    /*
+       Try to read common localStorage
+       cart formats used by the other pages.
+    */
+
+    const possibleKeys = [
+        "cart",
+        "cartItems",
+        "glowcareCart",
+        "shoppingCart"
+    ];
+
+
+    for (const key of possibleKeys) {
+
+        try {
+
+            const saved =
+                localStorage.getItem(key);
+
+            if (!saved) continue;
+
+
+            const parsed =
+                JSON.parse(saved);
+
+
+            if (Array.isArray(parsed)) {
+
+                count = parsed.reduce(
+                    function (total, item) {
+
+                        return total +
+                            Number(
+                                item.quantity ||
+                                item.qty ||
+                                1
+                            );
+
+                    },
+                    0
+                );
+
+                break;
+
+            }
+
+
+            if (
+                parsed &&
+                typeof parsed === "object"
+            ) {
+
+                count =
+                    Object.values(parsed)
+                    .reduce(
+                        function (total, item) {
+
+                            if (
+                                typeof item === "number"
+                            ) {
+                                return total + item;
+                            }
+
+                            return total +
+                                Number(
+                                    item.quantity ||
+                                    item.qty ||
+                                    1
+                                );
+
+                        },
+                        0
+                    );
+
+                break;
+
+            }
+
+        } catch (error) {
+
+            /* Ignore invalid localStorage data */
+
+        }
+
+    }
+
+
+    countElement.textContent = count;
+
+})();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare - Gentle Face Wash</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h2>GlowCare</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="tips.html">Skincare Tips</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="product-details">
+        <div class="product-details-image">
+            <img src="images/facewash.jpg" alt="Gentle Face Wash">
+        </div>
+
+        <div class="product-details-info">
+            <h1>Gentle Face Wash</h1>
+            <h2>₹299</h2>
+
+            <p>
+                A gentle cleanser designed to remove dirt, excess oil and impurities while leaving the
+                skin feeling fresh and clean.
+            </p>
+
+            <h3>Key Benefits</h3>
+            <ul>
+                <li>Gently cleanses the skin</li>
+                <li>Helps remove excess oil</li>
+                <li>Leaves skin feeling fresh</li>
+                <li>Suitable for daily cleansing</li>
+            </ul>
+
+            <h3>How to Use</h3>
+            <p>
+                Wet your face, apply a small amount of cleanser and gently massage in circular motions.
+                Rinse thoroughly with water.
+            </p>
+
+            <button class="add-cart-btn" type="button" onclick="addToCart()">Add to Cart</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 GlowCare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function addToCart() {
+            let cart = JSON.parse(localStorage.getItem("glowcareCart")) || [];
+            cart.push({
+                name: "Gentle Face Wash",
+                price: 299,
+                image: "images/facewash.jpg"
+            });
+            localStorage.setItem("glowcareCart", JSON.stringify(cart));
+            window.location.href = "cart.html";
+        }
+    </script>
+</body>
+
+</html>

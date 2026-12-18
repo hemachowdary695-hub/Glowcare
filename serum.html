@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare - Glow Serum</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h2>GlowCare</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="tips.html">Skincare Tips</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="product-details">
+        <div class="product-details-image">
+            <img src="images/serum.jpg" alt="Glow Serum">
+        </div>
+
+        <div class="product-details-info">
+            <h1>Glow Serum</h1>
+            <h2>₹499</h2>
+
+            <p>
+                A lightweight serum designed to support a healthy-looking, radiant complexion.
+                It can be added to your daily skincare routine.
+            </p>
+
+            <h3>Key Benefits</h3>
+            <ul>
+                <li>Lightweight texture</li>
+                <li>Helps support a radiant appearance</li>
+                <li>Easy to add to a daily routine</li>
+                <li>Leaves skin feeling refreshed</li>
+            </ul>
+
+            <h3>How to Use</h3>
+            <p>
+                Apply a small amount of serum to clean, dry skin and gently massage until absorbed.
+            </p>
+
+            <button class="add-cart-btn" type="button" onclick="addToCart()">Add to Cart</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 GlowCare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function addToCart() {
+            let cart = JSON.parse(localStorage.getItem("glowcareCart")) || [];
+            cart.push({
+                name: "Glow Serum",
+                price: 499,
+                image: "images/serum.jpg"
+            });
+            localStorage.setItem("glowcareCart", JSON.stringify(cart));
+            window.location.href = "cart.html";
+        }
+    </script>
+</body>
+
+</html>

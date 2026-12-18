@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare - Hydrating Moisturizer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h2>GlowCare</h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="tips.html">Skincare Tips</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="product-details">
+        <div class="product-details-image">
+            <img src="images/moisturizer.jpg" alt="Hydrating Moisturizer">
+        </div>
+
+        <div class="product-details-info">
+            <h1>Hydrating Moisturizer</h1>
+            <h2>₹349</h2>
+
+            <p>
+                A lightweight moisturizer designed to help keep your skin feeling soft, smooth and comfortably
+                hydrated.
+            </p>
+
+            <h3>Key Benefits</h3>
+            <ul>
+                <li>Helps keep skin hydrated</li>
+                <li>Leaves skin feeling soft and smooth</li>
+                <li>Comfortable for everyday use</li>
+                <li>Helps support a fresh-looking complexion</li>
+            </ul>
+
+            <h3>How to Use</h3>
+            <p>
+                Apply a small amount to clean skin and gently massage until absorbed. Use as part of your
+                daily skincare routine.
+            </p>
+
+            <button class="add-cart-btn" type="button" onclick="addToCart()">Add to Cart</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 GlowCare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function addToCart() {
+            let cart = JSON.parse(localStorage.getItem("glowcareCart")) || [];
+            cart.push({
+                name: "Hydrating Moisturizer",
+                price: 349,
+                image: "images/moisturizer.jpg"
+            });
+            localStorage.setItem("glowcareCart", JSON.stringify(cart));
+            window.location.href = "cart.html";
+        }
+    </script>
+</body>
+
+</html>

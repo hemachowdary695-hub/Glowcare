@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare - Order Confirmed</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <section class="success-section">
+
+        <div class="success-box">
+
+            <div class="success-icon">🎉</div>
+
+            <h1>Order Confirmed!</h1>
+<p>Thank you, <strong id="customer-name"></strong>! 💗</p>
+            <p>Thank you for shopping with GlowCare! 💗</p>
+
+            <p>Your order has been placed successfully.</p>
+
+            <div class="order-details">
+
+                <p>
+                    <strong>Order ID:</strong>
+                    <span id="order-id"></span>
+                </p>
+
+                <p>
+                    <strong>Order Total:</strong>
+                    ₹<span id="order-total"></span>
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    <span id="payment-method"></span>
+                </p>
+
+            </div>
+
+            <a href="products.html" class="continue-btn">
+                Continue Shopping
+            </a>
+
+            <a href="index.html" class="home-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 GlowCare. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+
+        let total =
+            localStorage.getItem("glowcareOrderTotal") || "0";
+let customerName =
+    localStorage.getItem("glowcareCustomerName") || "Customer";
+        let payment =
+            localStorage.getItem("glowcarePayment") || "Not specified";
+
+        let orderId =
+            "GC-" + Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById("order-id").textContent = orderId;
+
+        document.getElementById("order-total").textContent = total;
+document.getElementById("customer-name").textContent = customerName;
+        document.getElementById("payment-method").textContent = payment;
+
+    </script>
+
+</body>
+
+</html>
